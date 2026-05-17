@@ -1,0 +1,17 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # 1. Arahkan semua request /api ke folder backend/public
+    RewriteCond %{REQUEST_URI} ^/api [NC]
+    RewriteRule ^api/(.*)$ backend/public/index.php [L]
+
+    # 2. Arahkan folder storage agar bisa diakses
+    RewriteCond %{REQUEST_URI} ^/storage [NC]
+    RewriteRule ^storage/(.*)$ backend/public/storage/$1 [L]
+
+    # 3. SPA Routing: Jika file/folder tidak ada, arahkan ke index.html (Frontend Dist)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.html [L]
+</IfModule>
